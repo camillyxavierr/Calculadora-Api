@@ -25,7 +25,7 @@ public class ResultadoDto {
         this.numero2 = numero2;
     }
 
-    public Integer getResuldado(double resultado) {
+    public Integer getResuldado() {
         return resuldado;
     }
 

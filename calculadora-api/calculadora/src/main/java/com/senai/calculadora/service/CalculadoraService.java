@@ -43,18 +43,15 @@ public class CalculadoraService {
     }
 
     public ResultadoDto dividir(EntradaDto dados){
+        ResultadoDto resultadoDto = new ResultadoDto();
 
-        boolean dividirEhZero = dados.getNumero2() == 0;
-
-        if (dividirEhZero){
+        if (dados.getNumero1() == 0 || dados.getNumero2() == 0){
             throw new IllegalArgumentException("Não e possível dividir por zero!");
         }
 
-        double resultado = dados.getNumero1()/ dados.getNumero2();
-
-        ResultadoDto resultadoDto = new ResultadoDto();
-
-        resultadoDto.getResuldado(resultado);
+        resultadoDto.setNumero1(dados.getNumero1());
+        resultadoDto.setNumero2(dados.getNumero2());
+        resultadoDto.setResuldado(dados.getNumero1()/ dados.getNumero2());
 
         return resultadoDto;
     }

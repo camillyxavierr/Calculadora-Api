@@ -4,6 +4,7 @@ import com.senai.calculadora.dto.EntradaDto;
 import com.senai.calculadora.dto.ResultadoDto;
 import com.senai.calculadora.service.CalculadoraService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -42,9 +43,7 @@ public class CalculadoraController {
     @PostMapping("/dividir")
     public ResponseEntity<Object> dividir(@RequestBody EntradaDto dados){
 
-        boolean dividirEhZero = dados.getNumero2()==0;
-
-        if (dividirEhZero){
+        if (dados.getNumero1() == 0 || dados.getNumero2() == 0){
             return ResponseEntity.badRequest().body("Não e possível dividir por zero!");
         }
 
